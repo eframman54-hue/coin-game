@@ -1,0 +1,127 @@
+head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coin Game</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #111;
+    color: white;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+.box {
+    margin: 15px;
+    font-size: 24px;
+}
+
+button {
+    font-size: 24px;
+    padding: 18px 35px;
+    border: none;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+#coin {
+    font-size: 70px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Coin Game</h1>
+
+<div id="coin">🪙</div>
+
+<div class="box">
+    ❤️ Lives: <span id="lives">3</span>
+</div>
+
+<div class="box">
+    ⏱️ Time: <span id="timer">30</span>
+</div>
+
+<div class="box">
+    🪙 Coins: <span id="coins">0</span>
+</div>
+
+<div class="box">
+    ⭐ Level: <span id="level">1</span>
+</div>
+
+<button onclick="collectCoin()">COLLECT 🪙</button>
+<button onclick="restartGame()">🔄 RESTART</button>
+
+<script>
+let coins = 0;
+let level = 1;
+let lives = 3;
+let time = 30;
+
+let timerInterval = setInterval(function() {
+    time--;
+
+    document.getElementById("timer").innerText = time;
+
+    if (time <= 0) {
+        clearInterval(timerInterval);
+        alert("⏰ TIME UP! GAME OVER!");
+    }
+}, 1000);
+
+
+function collectCoin() {
+    coins++;
+    lives--;
+
+    document.getElementById("lives").innerText = lives;
+
+    if (lives <= 0) {
+        alert("💀 GAME OVER!");
+        return;
+    }
+    if (coins >= level * 10 && level < 50) {
+        level++;
+        alert("🎉 Level Up! Level " + level);
+    }
+
+    if (level === 50) {
+        alert("🏆 YOU WIN! You reached Level 50!");
+    }
+
+    document.getElementById("coins").innerText = coins;
+    document.getElementById("level").innerText = level;
+}
+
+function restartGame() {
+    coins = 0;
+    level = 1;
+    lives = 3;
+    time = 30;
+
+    document.getElementById("coins").innerText = coins;
+    document.getElementById("level").innerText = level;
+    document.getElementById("lives").innerText = lives;
+    document.getElementById("timer").innerText = time;
+}timerInterval = setInterval(function() {
+    time--;
+
+    document.getElementById("timer").innerText = time;
+
+    if (time <= 0) {
+        clearInterval(timerInterval);
+        alert("⏰ TIME UP! GAME OVER!");
+    }
+}, 1000);
+</script>
+
+</body>
+</html>⭐ Level: <span id="level">1</span> / 50
